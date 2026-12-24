@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Golden Ratio Constants (phi = 1.618) */
+  --phi: 1.618;
+  --phi-xs: 0.618rem;  /* 9.88px */
+  --phi-base: 1rem;     /* 16px */
+  --phi-md: 1.618rem;   /* 25.88px */
+  --phi-lg: 2.618rem;   /* 41.88px */
+  --phi-xl: 4.236rem;   /* 67.77px */
+
+  --golden-major: 61.8%;
+  --golden-minor: 38.2%;
+}
+
+@layer base {
+  html, body {
+    font-family: 'Poppins', sans-serif !important;
+    line-height: 1.618;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+}
+
+*, button, input, select, textarea {
+  font-family: 'Poppins', sans-serif;
+}
+
+code, pre, .font-mono {
+  font-family: 'Fira Code', monospace !important;
+}
+
+@layer utilities {
+  /* Golden Ratio Typography Scaling */
+  .text-golden-xl {
+    font-size: clamp(2.5rem, 5vw, var(--phi-xl));
+    line-height: 1.18;
+  }
+
+  .text-golden-lg {
+    font-size: clamp(1.75rem, 3.5vw, var(--phi-lg));
+    line-height: 1.25;
+  }
+
+  .text-golden-md {
+    font-size: clamp(1.25rem, 2vw, var(--phi-md));
+    line-height: 1.38;
+  }
+
+  .text-golden-base {
+    font-size: var(--phi-base);
+    line-height: 1.618;
+  }
+
+  .text-golden-xs {
+    font-size: var(--phi-xs);
+    line-height: 1.618;
+  }
+
+  /* Golden Ratio Layout Splits */
+  .golden-split-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (min-width: 1024px) {
+    .golden-split-container {
+      display: grid;
+      grid-template-columns: var(--golden-major) var(--golden-minor);
+    }
+
+    .golden-split-container-reverse {
+      display: grid;
+      grid-template-columns: var(--golden-minor) var(--golden-major);
+    }
+  }
+
+  /* Glassmorphism Cards */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(229, 231, 235, 0.6);
+  }
+
+  .dark .glass-card {
+    background: rgba(24, 26, 38, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Vibrant Gradient Text */
+  .gradient-text {
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-text-blue {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Glowing Shadows & Borders */
+  .glow-purple {
+    box-shadow: 0 0 25px -5px rgba(168, 85, 247, 0.4);
+  }
+
+  .glow-purple-lg {
+    box-shadow: 0 0 40px -5px rgba(168, 85, 247, 0.5);
+  }
+
+  .glow-border {
+    border: 1px solid rgba(168, 85, 247, 0.3);
+  }
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.4);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(75, 85, 99, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.7);
+}
+
+/* Keyframe Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
